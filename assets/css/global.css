@@ -66,3 +66,62 @@ p {
   background-color: #1ebe5d; /* Cor mais escura ao passar o mouse */
   transform: translateY(-3px); /* Eleva o botão ao passar o mouse */
 }
+
+
+/* ===== ANIMAÇÕES ===== */
+main,
+.banner {
+  overflow-x: clip;
+}
+
+body .revelar {
+  opacity: 0;
+  translate: 0 40px;
+  transition:
+    opacity 0.8s ease var(--atraso, 0s),
+    translate 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--atraso, 0s),
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+body .revelar.esquerda { translate: -50px 0; }
+body .revelar.direita  { translate: 50px 0; }
+
+body .revelar.visivel {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.servico-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+.servico-card .icon {
+  transition: transform 0.3s ease;
+}
+
+.servico-card:hover .icon {
+  transform: scale(1.2);
+}
+
+.btn {
+  animation: pulsar 2.5s infinite;
+}
+
+@keyframes pulsar {
+  0%        { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
+  70%, 100% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .revelar {
+    opacity: 1;
+    translate: 0 0;
+    transition: none;
+  }
+  .btn {
+    animation: none;
+  }
+}

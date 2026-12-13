@@ -132,3 +132,32 @@
     bottom: 0;
   }
 }
+
+
+/* ===== FOTO DO TOPO ===== */
+.banner .lado-direito {
+  margin: auto 0;
+  padding: 30px 0;
+}
+
+.banner .lado-direito img {
+  max-width: 500px;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+@media (min-width: 1024px) {
+  .banner .lado-direito {
+    flex: 1;
+    min-width: 0;
+    align-self: center;
+    margin: 0;
+    padding: 0 0 50px;
+  }
+
+  .banner .lado-direito img {
+    max-width: 640px;
+    margin: 0 0 0 auto;
+  }
+}
